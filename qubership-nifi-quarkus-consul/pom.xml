@@ -143,7 +143,7 @@
                 <repository>
                     <id>github</id>
                     <name>GitHub Packages</name>
-                    <url>https://maven.pkg.github.com/Netcracker/qubership-nifi</url>
+                    <url>https://maven.pkg.github.com/dmitry618/qubership-nifi</url>
                 </repository>
             </distributionManagement>
         </profile>

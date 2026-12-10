@@ -119,7 +119,7 @@ COPY --chown=10001:0 qubership-nifi-deps/qubership-nifi-h2-deps-2-1-210/target/l
 ENV OJDBC_DRIVER_LOCATION=${NIFI_HOME}/ojdbc-lib/ojdbc8.jar,${NIFI_HOME}/ojdbc-lib/orai18n.jar
 
 COPY --chown=10001:0 qubership-consul/qubership-consul-application/target/qubership-consul-application*.jar $NIFI_HOME/utility-lib/qubership-nifi-consul-application.jar
-COPY --chown=10001:0 qubership-nifi-quarkus-consul/qubership-nifi-quarkus-consul-application/target/quarkus-app $NIFI_HOME/utility-lib/qubership-nifi-quarkus-consul-application
+#COPY --chown=10001:0 qubership-nifi-quarkus-consul/qubership-nifi-quarkus-consul-application/target/quarkus-app $NIFI_HOME/utility-lib/qubership-nifi-quarkus-consul-application
 
 USER 10001:0
 WORKDIR $NIFI_HOME
