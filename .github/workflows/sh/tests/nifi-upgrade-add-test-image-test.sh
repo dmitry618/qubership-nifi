@@ -11,11 +11,11 @@ refresh_tags() {
     stub gh <<'EOF'
 #!/bin/bash
 case "$*" in
-    'api repos/Netcracker/qubership-nifi/releases/latest --jq .tag_name')
+    'api repos/dmitry618/qubership-nifi/releases/latest --jq .tag_name')
         printf '%s\n' "$LATEST_RELEASE"
         exit "$GH_STATUS"
         ;;
-    'api --header Accept: application/vnd.github.raw+json repos/Netcracker/qubership-nifi/contents/Dockerfile?ref=v2.10.2')
+    'api --header Accept: application/vnd.github.raw+json repos/dmitry618/qubership-nifi/contents/Dockerfile?ref=v2.10.2')
         printf '%s\n' "$RELEASE_DOCKERFILE"
         exit "$DOCKERFILE_STATUS"
         ;;
@@ -24,7 +24,7 @@ esac
 EOF
     stub docker <<'EOF'
 #!/bin/bash
-[[ "$*" == 'manifest inspect ghcr.io/netcracker/qubership-nifi:2.10.2' ]] || exit 2
+[[ "$*" == 'manifest inspect ghcr.io/dmitry618/qubership-nifi:2.10.2' ]] || exit 2
 exit "${DOCKER_STATUS-0}"
 EOF
     run env LATEST_RELEASE="${LATEST_RELEASE-v2.10.2}" GH_STATUS="${GH_STATUS-0}" \
