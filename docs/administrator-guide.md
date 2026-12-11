@@ -140,6 +140,10 @@ To change NiFi properties:
 1. Update the NiFi properties in Consul as needed.
 1. Restart the qubership-nifi container.
 
+`nifi.scheduling.strategy` selects the scheduling engine for Timer-Driven and Cron-Driven components.
+The default, `AUTO`, uses virtual threads on Java 25 or later and standard scheduling on older Java versions.
+Use `VIRTUAL` to always use virtual threads or `STANDARD` to use the platform thread pool.
+
 A detailed description of all supported NiFi properties is available in the Apache NiFi [System Administrator's Guide](https://nifi.apache.org/docs/nifi-docs/html/administration-guide.html).
 
 ## Processing performance metrics
