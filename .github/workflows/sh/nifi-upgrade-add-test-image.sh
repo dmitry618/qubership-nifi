@@ -3,7 +3,7 @@
 set -euo pipefail
 
 tags_file=.github/dev-tools-test-tags.yml
-release_tag=$(timeout 30s gh api repos/Netcracker/qubership-nifi/releases/latest --jq .tag_name)
+release_tag=$(timeout 30s gh api repos/dmitry618/qubership-nifi/releases/latest --jq .tag_name)
 if [[ ! "$release_tag" =~ ^v[0-9]+\.[0-9]+\.[0-9]+$ ]]; then
     printf 'Expected the latest Qubership NiFi release tag to have the form vX.Y.Z.\n' >&2
     exit 1
@@ -16,9 +16,9 @@ if [ "$tag_present" = true ]; then
     exit 0
 fi
 
-timeout 30s docker manifest inspect "ghcr.io/netcracker/qubership-nifi:$tag" >/dev/null
+timeout 30s docker manifest inspect "ghcr.io/dmitry618/qubership-nifi:$tag" >/dev/null
 release_dockerfile=$(timeout 30s gh api --header 'Accept: application/vnd.github.raw+json' \
-    "repos/Netcracker/qubership-nifi/contents/Dockerfile?ref=$release_tag")
+    "repos/dmitry618/qubership-nifi/contents/Dockerfile?ref=$release_tag")
 nifi_version=$(sed -nE "s/^ARG[[:blank:]]+NIFI_VERSION=(['\"]?)([0-9]+\.[0-9]+\.[0-9]+)\1[[:space:]]*$/\2/p" \
     <<<"$release_dockerfile")
 if [[ ! "$nifi_version" =~ ^[0-9]+\.[0-9]+\.[0-9]+$ ]]; then
