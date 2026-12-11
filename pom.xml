@@ -57,7 +57,7 @@
         <compiler-plugin.version>3.16.0</compiler-plugin.version>
         <jar-plugin.version>3.5.1</jar-plugin.version>
         <central-publishing.plugin.version>0.12.0</central-publishing.plugin.version>
-        <nifi.version>2.13.0</nifi.version>
+        <nifi.version>2.12.0</nifi.version>
         <nifi-api.version>2.12.0</nifi-api.version>
         <nifi.nar.plugin.version>2.4.0</nifi.nar.plugin.version>
         <nifi.cassandra.nar.version>2.0.0-M2</nifi.cassandra.nar.version>
